@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ROHTO | DRY EYE</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="css/common.css"
+      media="(min-width: 800px)"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="css/common_sp.css"
+      media="(max-width: 799px)"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="css/blink.css"
+      media="(min-width: 800px)"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="css/blink_sp.css"
+      media="(max-width: 799px)"
+    />
+    <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="main-container">
+      <a
+        style="
+          border: 2px solid white;
+          color: white;
+          border-radius: 15px;
+          display: block;
+          margin-block: 20px;
+          padding: 10px;
+          width: fit-content;
+          margin-left: auto;
+          cursor: pointer;
+          margin-right: 30px;
+          text-decoration: none;
+          display: flex;
+          justify-items: center;
+          align-items: center;
+          gap: 10px;
+        "
+        href="https://www.mentholatumarabia.com/en/"
+        ><span>return to Mentholatum</span>
+        <img src="./images/favicon.ico" alt="" />
+      </a>
+
+      <div class="heading-text-box">
+        <span class="heading-text">BLINK CHECK</span>
+      </div>
+
+      <div id="step0-box" class="content-container">
+        <div class="content-window">
+          <div class="content-box">
+            <div class="content-text-box">
+              <span class="content-text">Let’s do a quick eye test!</span
+              ><br /><br />
+              <span class="content-text"
+                >This blink check will use your webcam to see how many times you
+                blink in 10 seconds.</span
+              >
+            </div>
+            <div
+              id="start-button"
+              class="button-green next-button button-center-center"
+            >
+              Start
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="step1-box" class="content-container">
+        <div class="content-text-box2">
+          <span class="content-text" style="position: relative; color: white"
+            >Please align your face with the frame</span
+          >
+        </div>
+        <div class="content-window">
+          <div
+            class="content-box content-prepare-box"
+            style="display: flex; justify-content: center"
+          >
+            <canvas id="fromVideo"></canvas>
+            <div id="image-face-frame" class="image-face-frame"></div>
+            <div class="content-area">
+              <div class="next-button-box" style="display:flex;justify-content:center;align-items:center;height:100%;">
+                <div
+                  class="button-green next-button active"
+                >
+                  Next
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="step2-box" class="content-container">
+        <div class="content-window">
+          <div class="content-box content-blink-box">
+            <div class="content-area">
+              <div class="content-text-box">
+                <span class="content-text">Blink naturally</span>
+                <span class="content-text2"
+                  >We will count your blinks for 10 seconds</span
+                >
+                <span class="content-text">Please don’t overthink it!</span>
+              </div>
+
+              <div class="time-bar-box time-bar-box-nomargin">
+                <div class="time-bar-area">
+                  <div class="time-bar-back"></div>
+                  <div id="time-bar-front" class="time-bar-front"></div>
+                </div>
+                <div class="time-bar-value-box">
+                  <div>0 <span>sec</span></div>
+                  <div>10 <span>sec</span></div>
+                </div>
+              </div>
+
+              <div class="clipped-image-area">
+                <canvas id="clipped"></canvas>
+                <div id="ready-text-box" class="ready-text-box">
+                  <div class="ready-text">Are you ready?</div>
+                  <div id="ready-num-text" class="ready-num-text">3</div>
+                </div>
+              </div>
+
+              <div
+                id="step3-next-buttons"
+                class="next-button-box2"
+                style="display: flex; align-items: center"
+              >
+                <div class="button-green2 next-button button-bottom-left retry">
+                  Retry
+                </div>
+                <div
+                  class="button-green next-button active button-bottom-right result"
+                >
+                  Result
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="step-result-box" class="content-container">
+        <div class="content-window">
+          <div class="content-box">
+            <div class="content-text-box">
+              <span class="content-text">Your Score</span>
+            </div>
+
+            <div class="time-bar-box">
+              <div class="time-bar-area">
+                <div
+                  id="time-circle"
+                  class="time-circle"
+                  style="display: flex !important"
+                >
+                  <div id="time-point" class="time-point">8</div>
+                </div>
+                <div class="time-bar-back"></div>
+                <div id="time-bar-result" class="time-bar-front"></div>
+              </div>
+              <div class="time-bar-value-box">
+                <div>0 <span>sec</span></div>
+                <div>10 <span>sec</span></div>
+              </div>
+            </div>
+
+            <div class="result-area">
+              <div class="result-header">
+                <h2>Your Blink Test Results</h2>
+                <p id="blink-message">
+                  You blinked <span id="count"></span> times in 10 seconds.
+                </p>
+              </div>
+
+              <div class="result-content">
+                <div class="product-image">
+                  <img
+                    src="https://blinktest.mentholatumarabia.com/images/blink/dryeye_picture.png"
+                    alt="Mentholatum"
+                  />
+                </div>
+
+                <div class="result-boxes">
+                  <!-- Good Result (10+ blinks) -->
+                  <div id="result0-box" class="result-box">
+                    <div class="result-emoji">😀</div>
+                    <div class="result-message">
+                      <h3>Great job!</h3>
+                      <p>Your blink rate is normal.</p>
+                      <p class="highlight">Keep up the good eye care habits!</p>
+                    </div>
+                  </div>
+
+                  <!-- Medium Result (5-9 blinks) -->
+                  <div id="result1-box" class="result-box">
+                    <div class="result-emoji">🙁</div>
+                    <div class="result-message">
+                      <h3>Hmm...</h3>
+                      <p>You blinked a bit less than normal.</p>
+                      <p class="highlight">Consider blinking more.</p>
+                      <p>Dry eyes could be a concern.</p>
+                    </div>
+                  </div>
+
+                  <!-- Poor Result (0-4 blinks) -->
+                  <div id="result2-box" class="result-box">
+                    <div class="result-emoji">😩</div>
+                    <div class="result-message">
+                      <h3>Oh no!</h3>
+                      <p>You blinked too little.</p>
+                      <p class="highlight">High chance of dry eye symptoms.</p>
+                      <p>Please take care of your eyes.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="blink-score-legend">
+                  <h4>Blink Score Legend</h4>
+                  <div class="legend-items">
+                    <div class="legend-item">
+                      <span class="emoji">😩</span>
+                      <span class="range">0 - 4</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="emoji">🙁</span>
+                      <span class="range">5 - 9</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="emoji">😀</span>
+                      <span class="range">10+</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="action-buttons">
+                  <button class="btn retry-btn">Try Again</button>
+                  <!-- <button class="btn info-btn">Learn More About Dry Eye</button> -->
+                  <button class="btn cta-btn">Shop Products</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-text-box">
+        <span class="footer-text">
+          <span
+            >This blink test is intended for general informational purposes
+            only.</span
+          ><br />
+          <span
+            >If you have concerns about your eye health, please consult a
+            doctor.</span
+          >
+        </span>
+      </div>
+    </div>
+
+    <video id="camera" playsinline autoplay muted></video>
+
+    <script src="js/jquery.js"></script>
+    <script src="js/clm.js"></script>
+    <script src="js/blink.js"></script>
+  </body>
+</html>
